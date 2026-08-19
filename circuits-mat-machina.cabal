@@ -1,0 +1,74 @@
+cabal-version: 3.0
+name: circuits-mat-machina
+version: 0.1.0.0
+license: BSD-3-Clause
+license-file: LICENSE
+copyright: Tony Day (c) 2026
+category: performance
+author: Tony Day
+maintainer: tonyday567@gmail.com
+homepage: https://github.com/tonyday567/circuits-mat-machina#readme
+bug-reports: https://github.com/tonyday567/circuits-mat-machina/issues
+synopsis: Machine observation for circuits-mat
+description:
+  Inward study of the circuits-mat linear-algebra layer: measurement,
+  gap diagnosis, and baseline comparisons against harpie. Designed to
+  stay disconnected from the core library so measurement dependencies do
+  not burden the published build.
+
+extra-doc-files:
+  readme.md
+
+build-type: Simple
+tested-with:
+  ghc ==9.14.1
+
+source-repository head
+  type: git
+  location: https://github.com/tonyday567/circuits-mat-machina
+
+common ghc-options-stanza
+  ghc-options:
+    -Wall
+    -Wno-unused-imports
+    -Wcompat
+    -Widentities
+    -Wincomplete-record-updates
+    -Wincomplete-uni-patterns
+    -Wpartial-fields
+    -Wredundant-constraints
+
+common ghc2024-stanza
+  default-language: GHC2024
+
+library
+  import: ghc-options-stanza
+  import: ghc2024-stanza
+  hs-source-dirs: src
+  exposed-modules:
+    Circuit.Mat.Machina.Baseline
+
+  build-depends:
+    base >=4.18 && <5,
+    circuits >=0.3 && <0.5,
+    circuits-diff >=0.1 && <0.2,
+    circuits-meter >=0.1 && <0.2,
+    deepseq >=1.5 && <1.6,
+    harpie >=0.3 && <0.4,
+    numhask,
+
+executable circuits-mat-machina
+  import: ghc-options-stanza
+  import: ghc2024-stanza
+  hs-source-dirs: app
+  main-is: machina.hs
+  ghc-options: -O2 -rtsopts
+  build-depends:
+    base >=4.18 && <5,
+    circuits >=0.3 && <0.5,
+    circuits-diff >=0.1 && <0.2,
+    circuits-mat,
+    circuits-mat-machina,
+    circuits-meter >=0.1 && <0.2,
+    harpie >=0.3 && <0.4,
+    numhask,

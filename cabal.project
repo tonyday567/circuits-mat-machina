@@ -1,0 +1,10 @@
+packages:
+  circuits-mat-machina.cabal
+  ../../haskell/circuits/circuits.cabal
+  ../../haskell/circuits-meter/circuits-meter.cabal
+  ../../haskell/circuits-mat/circuits-mat.cabal
+  ../../haskell/circuits-diff/circuits-diff.cabal
+  ../../haskell/harpie/harpie.cabal
+  ../../haskell/numhask/numhask.cabal
+
+write-ghc-environment-files: always

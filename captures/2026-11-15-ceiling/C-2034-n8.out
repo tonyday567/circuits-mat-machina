@@ -1,0 +1,124 @@
+Build profile: -w ghc-9.14.1 -O1
+In order, the following will be built (use -v for more details):
+ - circuits-0.3.0.0 (lib) (configuration changed)
+ - numhask-0.14.0.0 (lib) (configuration changed)
+ - circuits-prob-0.1.0.0 (lib) (configuration changed)
+ - circuits-meter-0.1.0.0 (lib) (configuration changed)
+ - harpie-0.3.0.0 (lib) (configuration changed)
+ - circuits-mat-0.1.0.0 (lib) (configuration changed)
+ - circuits-diff-0.1.0.0 (lib) (configuration changed)
+ - circuits-stats-0.1.0.0 (lib) (configuration changed)
+ - circuits-mat-machina-0.1.0.0 (exe:circuits-mat-matmul) (configuration changed)
+Configuring library for numhask-0.14.0.0...
+Configuring library for circuits-0.3.0.0...
+Preprocessing library for circuits-0.3.0.0...
+Building library for circuits-0.3.0.0...
+Preprocessing library for numhask-0.14.0.0...
+Building library for numhask-0.14.0.0...
+Configuring library for circuits-meter-0.1.0.0...
+Configuring library for circuits-prob-0.1.0.0...
+Configuring library for harpie-0.3.0.0...
+Preprocessing library for circuits-prob-0.1.0.0...
+Building library for circuits-prob-0.1.0.0...
+Preprocessing library for circuits-meter-0.1.0.0...
+Building library for circuits-meter-0.1.0.0...
+Preprocessing library for harpie-0.3.0.0...
+Building library for harpie-0.3.0.0...
+Configuring library for circuits-mat-0.1.0.0...
+Preprocessing library for circuits-mat-0.1.0.0...
+Building library for circuits-mat-0.1.0.0...
+Configuring library for circuits-diff-0.1.0.0...
+Preprocessing library for circuits-diff-0.1.0.0...
+Building library for circuits-diff-0.1.0.0...
+Configuring library for circuits-stats-0.1.0.0...
+Preprocessing library for circuits-stats-0.1.0.0...
+Building library for circuits-stats-0.1.0.0...
+Configuring executable 'circuits-mat-matmul' for circuits-mat-machina-0.1.0.0...
+Preprocessing executable 'circuits-mat-matmul' for circuits-mat-machina-0.1.0.0...
+Building executable 'circuits-mat-matmul' for circuits-mat-machina-0.1.0.0...
+[1 of 1] Compiling Main             ( app/matmul.hs, dist-newstyle/build/aarch64-osx/ghc-9.14.1/circuits-mat-machina-0.1.0.0/x/circuits-mat-matmul/build/circuits-mat-matmul/circuits-mat-matmul-tmp/Main.o ) [Source file changed]
+app/matmul.hs:395:3: warning: [GHC-30606] [-Wredundant-constraints]
+    Redundant constraint: KnownNats [n, n]
+    In the type signature for:
+         measurePure :: forall (n :: ghc-internal-9.1401.0:GHC.Internal.TypeNats.Nat).
+                        (KnownNat n, KnownNats [n, n]) =>
+                        IORef [SummaryRow]
+                        -> Input n
+                        -> [Double]
+                        -> Integer
+                        -> CeilArm
+                        -> (Input n -> Square n Double)
+                        -> IO ()
+    |
+395 |   (KnownNat n, KnownNats '[n, n]) =>
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[1 of 2] Compiling Main             ( app/matmul.hs, dist-newstyle/build/aarch64-osx/ghc-9.14.1/circuits-mat-machina-0.1.0.0/x/circuits-mat-matmul/build/circuits-mat-matmul/circuits-mat-matmul-tmp/Main.o ) [Source file changed]
+app/matmul.hs:395:3: warning: [GHC-30606] [-Wredundant-constraints]
+    Redundant constraint: KnownNats [n, n]
+    In the type signature for:
+         measurePure :: forall (n :: ghc-internal-9.1401.0:GHC.Internal.TypeNats.Nat).
+                        (KnownNat n, KnownNats [n, n]) =>
+                        IORef [SummaryRow]
+                        -> Input n
+                        -> [Double]
+                        -> Integer
+                        -> CeilArm
+                        -> (Input n -> Square n Double)
+                        -> IO ()
+    |
+395 |   (KnownNat n, KnownNats '[n, n]) =>
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[2 of 2] Linking dist-newstyle/build/aarch64-osx/ghc-9.14.1/circuits-mat-machina-0.1.0.0/x/circuits-mat-matmul/build/circuits-mat-matmul/circuits-mat-matmul [Objects changed]
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=direct-loop,square,harpie-fixed,matMulD-fwd,unboxed-loop,unboxed-ikj,accelerate-dgemm,accelerate-sgemm
+
+@ n=8 elements=64 flops=1024 oracle_checksum8=12.0
+
+arm=direct-loop n=8 flops=1024 runs=12 warmups=3
+min_ns=76375 median_ns=94458
+raw_ns=[113000,97500,80542,77250,153208,79708,76375,492834,81541,314209,94458,76750]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=direct-loop min=0.0134 median=0.0108
+
+arm=square n=8 flops=1024 runs=12 warmups=3
+min_ns=316667 median_ns=424958
+raw_ns=[323375,316667,6871417,424958,11108167,396291,350500,908459,6213833,333917,512083,327417]
+raw_bytes=[0,0,0,0,4155344,0,0,0,0,0,4154208,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=square min=0.0032 median=0.0024
+
+arm=harpie-fixed n=8 flops=1024 runs=12 warmups=3
+min_ns=315375 median_ns=439541
+raw_ns=[325167,315375,439541,837584,739791,447000,374542,389083,402084,322625,535041,530375]
+raw_bytes=[0,0,4158904,0,0,0,0,4159008,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=harpie-fixed min=0.0032 median=0.0023
+
+arm=matMulD-fwd n=8 flops=1024 runs=12 warmups=3
+min_ns=321709 median_ns=541833
+raw_ns=[351000,333625,321709,541833,392458,1640750,387000,1412042,547625,2970958,2427250,377750]
+raw_bytes=[0,0,0,0,4155616,0,0,0,0,4156024,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=matMulD-fwd min=0.0032 median=0.0019
+
+arm=unboxed-loop n=8 flops=1024 runs=12 warmups=3
+min_ns=5750 median_ns=5959
+raw_ns=[10708,7042,6125,5958,6000,5875,5833,6167,5750,5917,5916,5959]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=unboxed-loop min=0.1781 median=0.1718
+
+arm=unboxed-ikj n=8 flops=1024 runs=12 warmups=3
+min_ns=7167 median_ns=7500
+raw_ns=[8666,7625,7792,7250,7417,7750,7750,7500,7416,7250,7292,7167]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=180.0 independent8=12.0 elementwise_exact=False max_abs_diff=2.625e1
+FAIL: element or checksum mismatch

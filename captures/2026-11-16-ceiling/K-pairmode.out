@@ -1,0 +1,269 @@
+circuits-mat same-process Square/direct forward multiplication matched pair
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+within each size/mode pair, both arms share pre-forced input arrays and the independent reference; each pair deterministically regenerates its input
+timing is continuous: later intervals include inter-commit runner work; allocation is raw RTS delta, not isolated workload attribution
+
+matched pair n=8; input elements=64; order=Square/direct
+arm=Square (*); forcing=WHNF result constructor only
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 1.5
+independent checksum: 1.5
+contract checksum: 1.5
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 46167 0
+  2 3208 0
+  3 2375 0
+  4 2125 0
+  5 2125 0
+  6 2250 0
+  7 2083 0
+  8 2167 0
+  9 2167 0
+  10 2000 0
+  11 2333 0
+  12 2167 0
+exact p10/p50/p90 elapsed_ns: [2083,2167,3208]
+exact p10/p50/p90 allocated_bytes: [0,0,0]
+arm=direct Harpie.Fixed.mult; forcing=WHNF result constructor only
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 1.5
+independent checksum: 1.5
+contract checksum: 1.5
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 3583 0
+  2 2708 0
+  3 2292 0
+  4 2292 0
+  5 2125 0
+  6 2166 0
+  7 2084 0
+  8 2083 0
+  9 2208 0
+  10 2125 0
+  11 2084 0
+  12 2000 0
+exact p10/p50/p90 elapsed_ns: [2083,2166,2708]
+exact p10/p50/p90 allocated_bytes: [0,0,0]
+
+matched pair n=8; input elements=64; order=Square/direct
+arm=Square (*); forcing=NF every primal Double
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 1.5
+independent checksum: 1.5
+contract checksum: 1.5
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 286375 0
+  2 657125 4228928
+  3 282542 0
+  4 278875 0
+  5 278792 0
+  6 279125 0
+  7 1765291 4159536
+  8 352542 0
+  9 281458 0
+  10 279834 0
+  11 290750 0
+  12 305625 4156120
+exact p10/p50/p90 elapsed_ns: [278875,286375,657125]
+exact p10/p50/p90 allocated_bytes: [0,0,4159536]
+arm=direct Harpie.Fixed.mult; forcing=NF every primal Double
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 1.5
+independent checksum: 1.5
+contract checksum: 1.5
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 283333 0
+  2 281042 0
+  3 280500 0
+  4 279583 0
+  5 288709 4160560
+  6 287000 0
+  7 284041 0
+  8 283125 0
+  9 279625 0
+  10 288042 4154904
+  11 281583 0
+  12 279250 0
+exact p10/p50/p90 elapsed_ns: [279583,283125,288042]
+exact p10/p50/p90 allocated_bytes: [0,0,4154904]
+
+matched pair n=16; input elements=256; order=Square/direct
+arm=Square (*); forcing=WHNF result constructor only
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): -0.125
+independent checksum: -0.125
+contract checksum: -0.125
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 5292 0
+  2 3916 0
+  3 3667 0
+  4 3625 0
+  5 3583 0
+  6 3500 0
+  7 3542 0
+  8 3542 0
+  9 3458 0
+  10 3458 0
+  11 3667 0
+  12 3542 0
+exact p10/p50/p90 elapsed_ns: [3458,3583,3916]
+exact p10/p50/p90 allocated_bytes: [0,0,0]
+arm=direct Harpie.Fixed.mult; forcing=WHNF result constructor only
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): -0.125
+independent checksum: -0.125
+contract checksum: -0.125
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 5417 0
+  2 4291 0
+  3 3709 0
+  4 3708 0
+  5 3958 0
+  6 3875 0
+  7 3750 0
+  8 3875 0
+  9 3792 0
+  10 3750 0
+  11 3750 0
+  12 3792 0
+exact p10/p50/p90 elapsed_ns: [3709,3792,4291]
+exact p10/p50/p90 allocated_bytes: [0,0,0]
+
+matched pair n=16; input elements=256; order=Square/direct
+arm=Square (*); forcing=NF every primal Double
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): -0.125
+independent checksum: -0.125
+contract checksum: -0.125
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 2133042 4167320
+  2 2032708 8333664
+  3 2066459 4168800
+  4 1998208 8333808
+  5 2064458 4166216
+  6 1991417 4167392
+  7 1941125 8333056
+  8 2006542 4167456
+  9 1952916 8334360
+  10 2026084 4167392
+  11 1966500 8333504
+  12 2079958 4167392
+exact p10/p50/p90 elapsed_ns: [1952916,2026084,2079958]
+exact p10/p50/p90 allocated_bytes: [4167320,4168800,8333808]
+arm=direct Harpie.Fixed.mult; forcing=NF every primal Double
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): -0.125
+independent checksum: -0.125
+contract checksum: -0.125
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 2085917 8337728
+  2 1992083 4166024
+  3 1943875 8334536
+  4 2005917 4166512
+  5 1975083 8334336
+  6 2066417 4169592
+  7 1605416 8334336
+  8 1551834 4167344
+  9 1278041 4166640
+  10 983792 8333784
+  11 973292 4166640
+  12 891625 8335192
+exact p10/p50/p90 elapsed_ns: [973292,1943875,2066417]
+exact p10/p50/p90 allocated_bytes: [4166512,8333784,8335192]
+
+matched pair n=32; input elements=1024; order=Square/direct
+arm=Square (*); forcing=WHNF result constructor only
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 0.75
+independent checksum: 0.75
+contract checksum: 0.75
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 7208 0
+  2 5459 0
+  3 4916 0
+  4 4917 0
+  5 4875 0
+  6 4667 0
+  7 4500 0
+  8 4875 0
+  9 4541 0
+  10 4417 0
+  11 4542 0
+  12 4625 0
+exact p10/p50/p90 elapsed_ns: [4500,4875,5459]
+exact p10/p50/p90 allocated_bytes: [0,0,0]
+arm=direct Harpie.Fixed.mult; forcing=WHNF result constructor only
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 0.75
+independent checksum: 0.75
+contract checksum: 0.75
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 12375 0
+  2 10375 0
+  3 9750 0
+  4 9375 0
+  5 9208 0
+  6 9834 0
+  7 9458 0
+  8 9417 0
+  9 9583 0
+  10 9167 0
+  11 9458 0
+  12 9333 0
+exact p10/p50/p90 elapsed_ns: [9208,9458,10375]
+exact p10/p50/p90 allocated_bytes: [0,0,0]
+
+matched pair n=32; input elements=1024; order=Square/direct
+arm=Square (*); forcing=NF every primal Double
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 0.75
+independent checksum: 0.75
+contract checksum: 0.75
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 15297625 45861184
+  2 15746375 50022496
+  3 15484708 45852528
+  4 13374250 45855696
+  5 12863125 45852528
+  6 13327292 45855696
+  7 9370208 50023160
+  8 13010875 45850848
+  9 9241917 45861240
+  10 10044125 45850848
+  11 10448500 45857376
+  12 8070000 50018896
+exact p10/p50/p90 elapsed_ns: [9241917,13010875,15484708]
+exact p10/p50/p90 allocated_bytes: [45850848,45857376,50022496]
+arm=direct Harpie.Fixed.mult; forcing=NF every primal Double
+runs=12; payload warmups=3; clock warmups=100
+checksum (sum Y): 0.75
+independent checksum: 0.75
+contract checksum: 0.75
+PASS: every primal element equals the direct-loop reference and the checksum matches the contract
+raw samples (index, elapsed_ns, allocated_bytes):
+  1 8953708 45861160
+  2 7653042 45852216
+  3 15480833 45856976
+  4 15279375 50028352
+  5 15620208 45850824
+  6 15388709 45857352
+  7 15180625 45854688
+  8 14952000 45857352
+  9 11825583 45850824
+  10 13779292 50030136
+  11 15131625 45857720
+  12 10236458 45855672
+exact p10/p50/p90 elapsed_ns: [8953708,15131625,15480833]
+exact p10/p50/p90 allocated_bytes: [45850824,45857352,50028352]
+exit=0

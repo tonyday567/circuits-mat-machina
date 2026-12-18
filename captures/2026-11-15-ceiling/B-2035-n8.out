@@ -1,0 +1,51 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=direct-loop,square,harpie-fixed,matMulD-fwd,unboxed-loop,unboxed-ikj,accelerate-dgemm,accelerate-sgemm
+
+@ n=8 elements=64 flops=1024 oracle_checksum8=12.0
+
+arm=direct-loop n=8 flops=1024 runs=12 warmups=3
+min_ns=96084 median_ns=99792
+raw_ns=[440042,106792,97250,103666,99000,98334,98166,96084,102541,99792,99250,101333]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=direct-loop min=0.0107 median=0.0103
+
+arm=square n=8 flops=1024 runs=12 warmups=3
+min_ns=211042 median_ns=244833
+raw_ns=[328000,339291,325334,328333,11222625,244833,212250,213500,212000,211042,239542,221125]
+raw_bytes=[0,0,0,0,4156200,0,0,0,0,0,4154960,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=square min=0.0049 median=0.0042
+
+arm=harpie-fixed n=8 flops=1024 runs=12 warmups=3
+min_ns=192459 median_ns=229208
+raw_ns=[229208,195792,220083,219625,258209,210916,215875,232875,251792,272083,258625,192459]
+raw_bytes=[0,0,4158856,0,0,0,0,4158872,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=harpie-fixed min=0.0053 median=0.0045
+
+arm=matMulD-fwd n=8 flops=1024 runs=12 warmups=3
+min_ns=190584 median_ns=611667
+raw_ns=[217875,211208,190584,191375,30825125,499500,1119000,12523416,611667,1696833,52168917,385708]
+raw_bytes=[0,0,0,0,4155064,0,0,0,0,4155584,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=matMulD-fwd min=0.0054 median=0.0017
+
+arm=unboxed-loop n=8 flops=1024 runs=12 warmups=3
+min_ns=6083 median_ns=6250
+raw_ns=[7875,223375,8542,6500,6333,6125,6250,6250,6083,6084,6208,6208]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=unboxed-loop min=0.1683 median=0.1638
+
+arm=unboxed-ikj n=8 flops=1024 runs=12 warmups=3
+min_ns=2666 median_ns=2917
+raw_ns=[5167,3625,3000,3000,2916,2792,2875,2917,3958,2917,2666,2792]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=180.0 independent8=12.0 elementwise_exact=False max_abs_diff=2.625e1
+FAIL: element or checksum mismatch

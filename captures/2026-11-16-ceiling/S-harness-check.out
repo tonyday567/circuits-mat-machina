@@ -1,0 +1,104 @@
+# default (no arm filter) must still run all eight arms
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=direct-loop,square,harpie-fixed,matMulD-fwd,unboxed-loop,unboxed-ikj,accelerate-dgemm,accelerate-sgemm
+
+@ n=8 elements=64 flops=1024 oracle=direct-loop oracle_checksum8=12.0
+
+arm=direct-loop n=8 flops=1024 runs=1 warmups=1
+min_ns=30917 median_ns=30917
+raw_ns=[30917]
+raw_bytes=[0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=direct-loop min=0.0331 median=0.0331
+
+arm=square n=8 flops=1024 runs=1 warmups=1
+min_ns=142334 median_ns=142334
+raw_ns=[142334]
+raw_bytes=[0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=square min=0.0072 median=0.0072
+
+arm=harpie-fixed n=8 flops=1024 runs=1 warmups=1
+min_ns=170500 median_ns=170500
+raw_ns=[170500]
+raw_bytes=[4232832]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=harpie-fixed min=0.0060 median=0.0060
+
+arm=matMulD-fwd n=8 flops=1024 runs=1 warmups=1
+min_ns=111917 median_ns=111917
+raw_ns=[111917]
+raw_bytes=[0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=matMulD-fwd min=0.0091 median=0.0091
+
+arm=unboxed-loop n=8 flops=1024 runs=1 warmups=1
+min_ns=2542 median_ns=2542
+raw_ns=[2542]
+raw_bytes=[0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=unboxed-loop min=0.4028 median=0.4028
+
+arm=unboxed-ikj n=8 flops=1024 runs=1 warmups=1
+min_ns=2791 median_ns=2791
+raw_ns=[2791]
+raw_bytes=[0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=unboxed-ikj min=0.3669 median=0.3669
+
+arm=accelerate-dgemm n=8 flops=1024 runs=1 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=1750 median_ns=1750
+raw_ns=[1750]
+raw_bytes=[0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-dgemm min=0.5851 median=0.5851
+
+arm=accelerate-sgemm n=8 flops=1024 runs=1 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=958 median_ns=958
+raw_ns=[958]
+raw_bytes=[0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-sgemm min=1.0689 median=1.0689
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=8 arm=direct-loop min_gflops=0.0331 median_gflops=0.0331
+summary n=8 arm=square min_gflops=0.0072 median_gflops=0.0072
+summary n=8 arm=harpie-fixed min_gflops=0.0060 median_gflops=0.0060
+summary n=8 arm=matMulD-fwd min_gflops=0.0091 median_gflops=0.0091
+summary n=8 arm=unboxed-loop min_gflops=0.4028 median_gflops=0.4028
+summary n=8 arm=unboxed-ikj min_gflops=0.3669 median_gflops=0.3669
+summary n=8 arm=accelerate-dgemm min_gflops=0.5851 median_gflops=0.5851
+summary n=8 arm=accelerate-sgemm min_gflops=1.0689 median_gflops=1.0689
+# unknown arm must fail
+unknown arm: nosucharm
+bad_arm_exit=1
+# filter inside --blas
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=accelerate-sgemm
+
+@ n=64 elements=4096 flops=524288 oracle=direct-loop oracle_checksum8=-3.0
+
+arm=accelerate-sgemm n=64 flops=524288 runs=2 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=3083 median_ns=4125
+raw_ns=[4125,3083]
+raw_bytes=[0,0]
+checksum8=-3.000000 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=accelerate-sgemm min=170.0577 median=127.1001
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=64 arm=accelerate-sgemm min_gflops=170.0577 median_gflops=127.1001

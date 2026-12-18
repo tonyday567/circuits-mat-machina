@@ -1,0 +1,150 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=accelerate-dgemm,accelerate-sgemm
+
+@ n=8 elements=64 flops=1024 oracle=direct-loop oracle_checksum8=12.0
+
+arm=accelerate-dgemm n=8 flops=1024 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=1666 median_ns=1792
+raw_ns=[213167,2750,2208,1834,1791,1667,1792,1708,1958,1667,1667,1666]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-dgemm min=0.6146 median=0.5714
+
+arm=accelerate-sgemm n=8 flops=1024 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=916 median_ns=959
+raw_ns=[3958,1792,1083,1042,958,959,916,959,958,917,916,917]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-sgemm min=1.1179 median=1.0678
+
+@ n=16 elements=256 flops=8192 oracle=direct-loop oracle_checksum8=-1.0
+
+arm=accelerate-dgemm n=16 flops=8192 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=2250 median_ns=2458
+raw_ns=[7208,4042,2750,2458,2375,2250,2583,2292,2292,2250,2500,2333]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.000000 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=accelerate-dgemm min=3.6409 median=3.3328
+
+arm=accelerate-sgemm n=16 flops=8192 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=2084 median_ns=2375
+raw_ns=[3292,2833,2834,2125,2291,2084,4916,2125,2375,2125,2417,2125]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.000000 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=accelerate-sgemm min=3.9309 median=3.4493
+
+@ n=32 elements=1024 flops=65536 oracle=direct-loop oracle_checksum8=6.0
+
+arm=accelerate-dgemm n=32 flops=65536 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=1708 median_ns=1958
+raw_ns=[4834,2916,1875,1792,50083,16834,2625,1958,1750,1792,1708,1750]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.000000 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=accelerate-dgemm min=38.3700 median=33.4709
+
+arm=accelerate-sgemm n=32 flops=65536 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=1375 median_ns=1500
+raw_ns=[2792,1791,7709,1541,1417,1417,1500,1416,1500,1375,1459,1458]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.000000 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=accelerate-sgemm min=47.6625 median=43.6907
+
+@ n=64 elements=4096 flops=524288 oracle=direct-loop oracle_checksum8=-3.0
+
+arm=accelerate-dgemm n=64 flops=524288 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=4667 median_ns=5125
+raw_ns=[52417,18541,36334,6250,5541,5084,4875,5041,4667,5125,5000,4917]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.000000 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=accelerate-dgemm min=112.3394 median=102.3001
+
+arm=accelerate-sgemm n=64 flops=524288 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=2708 median_ns=2875
+raw_ns=[5250,3416,2959,2833,2875,2750,2875,2833,3000,2750,2709,2708]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.000000 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=accelerate-sgemm min=193.6071 median=182.3610
+
+@ n=128 elements=16384 flops=4194304 oracle=direct-loop oracle_checksum8=-5.0
+
+arm=accelerate-dgemm n=128 flops=4194304 runs=5 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=23709 median_ns=24541
+raw_ns=[26583,24959,24541,23709,24208]
+raw_bytes=[0,0,0,0,0]
+checksum8=-5.000000 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=accelerate-dgemm min=176.9077 median=170.9101
+
+arm=accelerate-sgemm n=128 flops=4194304 runs=5 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=8875 median_ns=9250
+raw_ns=[11000,9458,9250,9209,8875]
+raw_bytes=[0,0,0,0,0]
+checksum8=-5.000000 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=accelerate-sgemm min=472.5976 median=453.4383
+
+@ n=256 elements=65536 flops=33554432 oracle=accelerate-dgemm oracle_checksum8=2.0
+
+arm=accelerate-dgemm n=256 flops=33554432 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=230792 median_ns=246958
+raw_ns=[246958,230792,284291]
+raw_bytes=[0,0,0]
+checksum8=2.000000 independent8=2.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=256 arm=accelerate-dgemm min=145.3882 median=135.8710
+
+arm=accelerate-sgemm n=256 flops=33554432 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=51416 median_ns=55917
+raw_ns=[55917,75750,51416]
+raw_bytes=[0,0,0]
+checksum8=2.000000 independent8=2.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=256 arm=accelerate-sgemm min=652.6068 median=600.0757
+
+@ n=512 elements=262144 flops=268435456 oracle=accelerate-dgemm oracle_checksum8=-20.0
+
+arm=accelerate-dgemm n=512 flops=268435456 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=2098916 median_ns=2143459
+raw_ns=[2143459,2098916,2372459]
+raw_bytes=[0,0,0]
+checksum8=-20.000000 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=accelerate-dgemm min=127.8924 median=125.2347
+
+arm=accelerate-sgemm n=512 flops=268435456 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=434834 median_ns=442500
+raw_ns=[434834,442500,487250]
+raw_bytes=[0,0,0]
+checksum8=-20.000000 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=accelerate-sgemm min=617.3286 median=606.6338
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=8 arm=accelerate-dgemm min_gflops=0.6146 median_gflops=0.5714
+summary n=8 arm=accelerate-sgemm min_gflops=1.1179 median_gflops=1.0678
+summary n=16 arm=accelerate-dgemm min_gflops=3.6409 median_gflops=3.3328
+summary n=16 arm=accelerate-sgemm min_gflops=3.9309 median_gflops=3.4493
+summary n=32 arm=accelerate-dgemm min_gflops=38.3700 median_gflops=33.4709
+summary n=32 arm=accelerate-sgemm min_gflops=47.6625 median_gflops=43.6907
+summary n=64 arm=accelerate-dgemm min_gflops=112.3394 median_gflops=102.3001
+summary n=64 arm=accelerate-sgemm min_gflops=193.6071 median_gflops=182.3610
+summary n=128 arm=accelerate-dgemm min_gflops=176.9077 median_gflops=170.9101
+summary n=128 arm=accelerate-sgemm min_gflops=472.5976 median_gflops=453.4383
+summary n=256 arm=accelerate-dgemm min_gflops=145.3882 median_gflops=135.8710
+summary n=256 arm=accelerate-sgemm min_gflops=652.6068 median_gflops=600.0757
+summary n=512 arm=accelerate-dgemm min_gflops=127.8924 median_gflops=125.2347
+summary n=512 arm=accelerate-sgemm min_gflops=617.3286 median_gflops=606.6338

@@ -1,0 +1,20 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=direct-loop
+
+@ n=128 elements=16384 flops=4194304 oracle=direct-loop oracle_checksum8=-5.0
+
+arm=direct-loop n=128 flops=4194304 runs=5 warmups=1
+min_ns=110290125 median_ns=117943666
+raw_ns=[110290125,112099042,117943666,120115292,118424167]
+raw_bytes=[775628080,779773216,779775192,775628152,779775264]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True checksum_exact=True
+gflops n=128 arm=direct-loop min=0.0380 median=0.0356
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=128 arm=direct-loop min_gflops=0.0380 median_gflops=0.0356

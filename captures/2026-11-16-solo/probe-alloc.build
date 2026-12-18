@@ -1,0 +1,11 @@
+Loaded package environment from /Users/tonyday567/machina/circuits-mat-machina/.ghc.environment.aarch64-darwin-9.14.1
+[1 of 2] Compiling Main             ( probe-alloc.hs, probe-alloc.o )
+probe-alloc.hs:41:47: warning: [GHC-63394] [-Wx-partial]
+    In the use of ‘head’
+    (imported from Prelude, but defined in GHC.Internal.List):
+    "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."
+   |
+41 |            in go (k + 1) (acc + fromIntegral (head ij))
+   |                                               ^^^^
+
+[2 of 2] Linking probe-alloc

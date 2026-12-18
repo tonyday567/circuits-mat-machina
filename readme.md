@@ -14,4 +14,4 @@ cabal run circuits-mat-machina
 
 - `circuits-meter` — measurement primitives
 - `circuits`, `circuits-mat`, `circuits-diff` — substrate and mat layer
-- `harpie`, `numhask` — array baseline and numeric vocabulary
+- `numhask-array`, `numhask` — array baseline and numeric vocabulary

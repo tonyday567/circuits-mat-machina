@@ -1,0 +1,301 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=direct-loop,square,harpie-fixed,matMulD-fwd,unboxed-loop,accelerate-dgemm,accelerate-sgemm
+
+@ n=8 elements=64 flops=1024 oracle_checksum8=12.0
+
+arm=direct-loop n=8 flops=1024 runs=12 warmups=3
+min_ns=41750 median_ns=42250
+raw_ns=[234000,42750,42083,46709,41791,42042,41792,47208,41917,44833,42250,41750]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=direct-loop min=0.0245 median=0.0242
+
+arm=square n=8 flops=1024 runs=12 warmups=3
+min_ns=163417 median_ns=171542
+raw_ns=[181875,165292,171708,169042,5097166,171542,172208,163584,171125,190708,163417,164166]
+raw_bytes=[0,0,0,0,4156168,0,0,0,0,4154232,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=square min=0.0063 median=0.0060
+
+arm=harpie-fixed n=8 flops=1024 runs=12 warmups=3
+min_ns=164084 median_ns=170000
+raw_ns=[192667,167750,170000,177125,168708,164667,173333,165458,164084,173000,168333,173167]
+raw_bytes=[4159024,0,0,0,0,0,4154336,0,0,0,0,4155144]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=harpie-fixed min=0.0062 median=0.0060
+
+arm=matMulD-fwd n=8 flops=1024 runs=12 warmups=3
+min_ns=163791 median_ns=169125
+raw_ns=[170042,165666,180209,165625,164000,163791,169167,179042,169125,164625,164458,173083]
+raw_bytes=[0,0,4163112,0,0,0,0,4159888,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True checksum_exact=True
+gflops n=8 arm=matMulD-fwd min=0.0063 median=0.0061
+
+arm=unboxed-loop n=8 flops=1024 runs=12 warmups=3
+min_ns=2791 median_ns=2916
+raw_ns=[3333,3375,2833,2917,2875,2792,2916,2917,2875,2917,2791,2875]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=unboxed-loop min=0.3669 median=0.3512
+
+arm=accelerate-dgemm n=8 flops=1024 runs=12 warmups=3
+min_ns=958 median_ns=1042
+raw_ns=[1375,1416,1084,1041,1042,958,1042,1125,1000,1083,1000,1000]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-dgemm min=1.0689 median=0.9827
+
+arm=accelerate-sgemm n=8 flops=1024 runs=12 warmups=3
+min_ns=916 median_ns=1000
+raw_ns=[1250,1500,1000,1000,9458,958,959,916,1000,959,958,958]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-sgemm min=1.1179 median=1.0240
+
+@ n=16 elements=256 flops=8192 oracle_checksum8=-1.0
+
+arm=direct-loop n=16 flops=8192 runs=12 warmups=3
+min_ns=255000 median_ns=266792
+raw_ns=[255000,282125,265667,274000,266792,259041,279959,261583,275958,264084,266375,275125]
+raw_bytes=[0,4159488,0,4159824,0,0,4153120,0,4157080,0,0,4155136]
+checksum8=-1.0 independent8=-1.0 elementwise_exact=True checksum_exact=True
+gflops n=16 arm=direct-loop min=0.0321 median=0.0307
+
+arm=square n=16 flops=8192 runs=12 warmups=3
+min_ns=1146083 median_ns=1193958
+raw_ns=[1244000,1184750,1177291,1196667,1146083,1215167,1182875,1222875,1192375,1221667,1193958,1187000]
+raw_bytes=[4167280,4171856,8333360,4166968,8333056,4167392,8333504,4167192,8333360,4166968,4171272,8329144]
+checksum8=-1.0 independent8=-1.0 elementwise_exact=True checksum_exact=True
+gflops n=16 arm=square min=0.0071 median=0.0069
+
+arm=harpie-fixed n=16 flops=8192 runs=12 warmups=3
+min_ns=1164875 median_ns=1208542
+raw_ns=[1216000,1179917,1222250,1185166,1273667,1200375,1164875,1208542,1193166,1216542,1167458,1209917]
+raw_bytes=[4166080,8334496,4167368,8333480,4167368,4167048,8334336,4167368,8337344,4167368,8333888,4166192]
+checksum8=-1.0 independent8=-1.0 elementwise_exact=True checksum_exact=True
+gflops n=16 arm=harpie-fixed min=0.0070 median=0.0068
+
+arm=matMulD-fwd n=16 flops=8192 runs=12 warmups=3
+min_ns=1149166 median_ns=1194750
+raw_ns=[1194791,1151042,1194750,1173750,1218250,1185875,1239750,1188292,1149166,1207542,1164333,1246625]
+raw_bytes=[4167432,8334672,4166792,8333960,4166816,8334064,4166640,4167224,8334512,4167544,8333208,4167544]
+checksum8=-1.0 independent8=-1.0 elementwise_exact=True checksum_exact=True
+gflops n=16 arm=matMulD-fwd min=0.0071 median=0.0069
+
+arm=unboxed-loop n=16 flops=8192 runs=12 warmups=3
+min_ns=18542 median_ns=18667
+raw_ns=[19375,18958,18750,18709,18666,18542,18667,18666,23292,18583,18625,18584]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.0 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=unboxed-loop min=0.4418 median=0.4388
+
+arm=accelerate-dgemm n=16 flops=8192 runs=12 warmups=3
+min_ns=1334 median_ns=1458
+raw_ns=[2000,1625,1416,1500,1417,1458,1375,1375,1334,1458,1375,1458]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.000000 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=accelerate-dgemm min=6.1409 median=5.6187
+
+arm=accelerate-sgemm n=16 flops=8192 runs=12 warmups=3
+min_ns=1292 median_ns=1375
+raw_ns=[2459,1666,1542,1333,1375,1334,1416,1292,1458,1292,1375,1333]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.000000 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=accelerate-sgemm min=6.3406 median=5.9578
+
+@ n=32 elements=1024 flops=65536 oracle_checksum8=6.0
+
+arm=direct-loop n=32 flops=65536 runs=12 warmups=3
+min_ns=2049792 median_ns=2089625
+raw_ns=[2126791,2109209,2089625,2079208,2465083,2071459,2093166,2110209,2064333,2083667,2070833,2049792]
+raw_bytes=[12471528,12471120,12470960,12473160,12472624,12470960,12473160,12475064,12471824,12475008,12471880,12470960]
+checksum8=6.0 independent8=6.0 elementwise_exact=True checksum_exact=True
+gflops n=32 arm=direct-loop min=0.0320 median=0.0314
+
+arm=square n=32 flops=65536 runs=12 warmups=3
+min_ns=8874500 median_ns=8939625
+raw_ns=[9160958,9348333,8874500,8939625,8928625,8915667,8881250,8930125,9009542,8915083,8972417,9260875]
+raw_bytes=[45862000,45857904,45859560,45852528,50021480,45857376,45850848,45857376,45850848,50023640,45852632,45852096]
+checksum8=6.0 independent8=6.0 elementwise_exact=True checksum_exact=True
+gflops n=32 arm=square min=0.0074 median=0.0073
+
+arm=harpie-fixed n=32 flops=65536 runs=12 warmups=3
+min_ns=8844500 median_ns=8979750
+raw_ns=[8909291,9054834,9043208,9029333,9032500,8938292,9279292,8979750,8925958,8951333,8871625,8844500]
+raw_bytes=[50031816,45855832,45852504,45855672,45852504,45855672,50023136,45850824,45857352,45854704,45857352,50018872]
+checksum8=6.0 independent8=6.0 elementwise_exact=True checksum_exact=True
+gflops n=32 arm=harpie-fixed min=0.0074 median=0.0073
+
+arm=matMulD-fwd n=32 flops=65536 runs=12 warmups=3
+min_ns=6676625 median_ns=9067125
+raw_ns=[8941875,8931417,9231667,9067125,8772916,9176209,9376333,9095500,9060125,9068292,8991750,6676625]
+raw_bytes=[45857784,45856008,50023312,45851000,45857528,45851000,45857528,50022896,45861408,45852232,45857152,45857896]
+checksum8=6.0 independent8=6.0 elementwise_exact=True checksum_exact=True
+gflops n=32 arm=matMulD-fwd min=0.0098 median=0.0072
+
+arm=unboxed-loop n=32 flops=65536 runs=12 warmups=3
+min_ns=107084 median_ns=108041
+raw_ns=[108500,124792,108583,107084,107166,107250,107084,107791,108334,108041,108459,107750]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.0 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=unboxed-loop min=0.6120 median=0.6066
+
+arm=accelerate-dgemm n=32 flops=65536 runs=12 warmups=3
+min_ns=1416 median_ns=1500
+raw_ns=[1834,1708,1625,1500,1542,1416,1500,1417,1458,1417,1458,1459]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.000000 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=accelerate-dgemm min=46.2825 median=43.6907
+
+arm=accelerate-sgemm n=32 flops=65536 runs=12 warmups=3
+min_ns=1125 median_ns=1167
+raw_ns=[1542,1333,1375,1167,1166,1125,1167,1208,1167,1125,1125,1167]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.000000 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=accelerate-sgemm min=58.2542 median=56.1577
+
+@ n=64 elements=4096 flops=524288 oracle_checksum8=-3.0
+
+arm=direct-loop n=64 flops=524288 runs=12 warmups=3
+min_ns=12987334 median_ns=15336875
+raw_ns=[16137958,16287042,15021166,14458625,15336875,12987334,16505708,15049750,15478667,17232541,13967667,15299375]
+raw_bytes=[99608000,99606056,95458272,99608112,99605896,95458272,99608112,99605896,95462136,99608112,99605896,95458272]
+checksum8=-3.0 independent8=-3.0 elementwise_exact=True checksum_exact=True
+gflops n=64 arm=direct-loop min=0.0404 median=0.0342
+
+arm=square n=64 flops=524288 runs=12 warmups=3
+min_ns=61929875 median_ns=64349416
+raw_ns=[66461541,63828375,64047000,61977875,63348125,67972209,61929875,62891458,64662292,64349416,64626875,68310917]
+raw_bytes=[366076328,366072384,370233968,366074376,370233968,366076440,370237832,366072224,370233968,366074376,370233968,366076440]
+checksum8=-3.0 independent8=-3.0 elementwise_exact=True checksum_exact=True
+gflops n=64 arm=square min=0.0085 median=0.0081
+
+arm=harpie-fixed n=64 flops=524288 runs=12 warmups=3
+min_ns=69220125 median_ns=78297041
+raw_ns=[69220125,69977500,80167458,78810042,78880166,78502000,77019292,78493958,75738667,78224167,78297041,77310792]
+raw_bytes=[366074240,370234104,366076416,370233944,366076064,370233944,366074352,370233944,366076416,370233944,366072200,366074352]
+checksum8=-3.0 independent8=-3.0 elementwise_exact=True checksum_exact=True
+gflops n=64 arm=harpie-fixed min=0.0076 median=0.0067
+
+arm=matMulD-fwd n=64 flops=524288 runs=12 warmups=3
+min_ns=68688250 median_ns=77259250
+raw_ns=[78633750,77259250,76029625,77566041,77005417,78005958,77880250,70846417,77352292,75387916,68957417,68688250]
+raw_bytes=[370234008,366072536,370237984,366074528,370234120,366076592,370234120,366072376,370234120,366074528,370234120,366080472]
+checksum8=-3.0 independent8=-3.0 elementwise_exact=True checksum_exact=True
+gflops n=64 arm=matMulD-fwd min=0.0076 median=0.0068
+
+arm=unboxed-loop n=64 flops=524288 runs=12 warmups=3
+min_ns=1301083 median_ns=1305333
+raw_ns=[1304791,1303959,1301083,1303500,1304917,1316625,1322583,1304000,1305333,1318125,1305584,1307583]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.0 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=unboxed-loop min=0.4030 median=0.4017
+
+arm=accelerate-dgemm n=64 flops=524288 runs=12 warmups=3
+min_ns=4500 median_ns=4584
+raw_ns=[5250,4833,4750,4500,4834,4541,4584,6458,4542,4500,4500,4583]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.000000 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=accelerate-dgemm min=116.5084 median=114.3735
+
+arm=accelerate-sgemm n=64 flops=524288 runs=12 warmups=3
+min_ns=2542 median_ns=2667
+raw_ns=[3125,2792,2833,2625,2667,2625,2708,2583,2542,2708,2584,2583]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.000000 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=accelerate-sgemm min=206.2502 median=196.5834
+
+@ n=128 elements=16384 flops=4194304 oracle_checksum8=-5.0
+
+arm=direct-loop n=128 flops=4194304 runs=12 warmups=3
+min_ns=130022125 median_ns=132019125
+raw_ns=[133118208,130679792,131333208,130022125,131094292,130480750,132019125,131322208,141791042,134269625,149856541,146438042]
+raw_bytes=[775627992,779775352,779775256,775625752,779775256,779775192,779775256,775628160,779775256,779774760,779775192,775628104]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True checksum_exact=True
+gflops n=128 arm=direct-loop min=0.0323 median=0.0318
+
+arm=square n=128 flops=4194304 runs=12 warmups=3
+min_ns=479070625 median_ns=665901209
+raw_ns=[556621042,590509750,581232292,599328041,665901209,535073041,479070625,757618292,933177042,988524958,974339875,1000213458]
+raw_bytes=[2923809984,2923807232,2923809240,2923799104,2923807936,2919650512,2923810096,2923803016,2923809240,2923799104,2923811816,2923810840]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True checksum_exact=True
+gflops n=128 arm=square min=0.0088 median=0.0063
+
+arm=harpie-fixed n=128 flops=4194304 runs=12 warmups=3
+min_ns=615788292 median_ns=697771167
+raw_ns=[783165250,712981958,702899375,697771167,701933583,705085042,630211333,626747334,623551208,615788292,628668833,621571458]
+raw_bytes=[2923802880,2923809376,2923799080,2923807912,2919650488,2923810072,2923811264,2923800944,2923813824,2923802696,2923813584,2919641312]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True checksum_exact=True
+gflops n=128 arm=harpie-fixed min=0.0068 median=0.0060
+
+arm=matMulD-fwd n=128 flops=4194304 runs=12 warmups=3
+min_ns=701259292 median_ns=913583250
+raw_ns=[913583250,1094615333,976001292,1123741208,1018779959,830963458,925014375,808680708,791701542,737734042,711088916,701259292]
+raw_bytes=[2923801008,2923799416,2923808088,2923810992,2919649920,2923811440,2923804984,2923799256,2923808088,2923810992,2919649920,2923811440]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True checksum_exact=True
+gflops n=128 arm=matMulD-fwd min=0.0060 median=0.0046
+
+arm=unboxed-loop n=128 flops=4194304 runs=12 warmups=3
+min_ns=11866125 median_ns=11892833
+raw_ns=[11919125,11918166,11872292,11904417,12068750,11915125,11876375,11866125,11889166,11887084,11892833,11887042]
+raw_bytes=[0,0,0,0,4193200,0,0,0,0,0,0,0]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=unboxed-loop min=0.3535 median=0.3527
+
+arm=accelerate-dgemm n=128 flops=4194304 runs=12 warmups=3
+min_ns=24791 median_ns=25084
+raw_ns=[25958,26042,24958,24917,24833,25000,25375,25084,24791,25125,25000,26750]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-5.000000 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=accelerate-dgemm min=169.1866 median=167.2103
+
+arm=accelerate-sgemm n=128 flops=4194304 runs=12 warmups=3
+min_ns=8542 median_ns=9208
+raw_ns=[9250,9250,9125,9000,8542,9208,9500,9125,9375,9834,8958,8917]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-5.000000 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=accelerate-sgemm min=491.0213 median=455.5065
+
+@ n=256 elements=65536 flops=33554432 oracle_checksum8=2.0
+
+arm=direct-loop n=256 flops=33554432 runs=5 warmups=1
+min_ns=1305173333 median_ns=1542438375
+raw_ns=[1542438375,1685831833,1610420959,1305173333,1445776542]
+raw_bytes=[6199681240,6203825624,6199681280,6203828720,6199681224]
+checksum8=2.0 independent8=2.0 elementwise_exact=True checksum_exact=True
+gflops n=256 arm=direct-loop min=0.0257 median=0.0218
+
+arm=square n=256 flops=33554432 runs=5 warmups=1
+min_ns=4804670250 median_ns=5070901458
+raw_ns=[5115234500,4804670250,5070901458,5000616250,6014429542]
+raw_bytes=[23299614408,23303769032,23303785456,23299623552,23303768872]
+checksum8=2.0 independent8=2.0 elementwise_exact=True checksum_exact=True
+gflops n=256 arm=square min=0.0070 median=0.0066
+
+arm=harpie-fixed n=256 flops=33554432 runs=5 warmups=1
+min_ns=7314671792 median_ns=8520731458
+raw_ns=[10549675208,9994567500,8342316792,7314671792,8520731458]
+raw_bytes=[23303779256,23303765496,23303785800,23299608464,23303774512]
+checksum8=2.0 independent8=2.0 elementwise_exact=True checksum_exact=True
+gflops n=256 arm=harpie-fixed min=0.0046 median=0.0039
+
+arm=matMulD-fwd n=256 flops=33554432 runs=5 warmups=1
+min_ns=6452273500 median_ns=7132682750
+raw_ns=[7020696375,6452273500,7132682750,8418441250,9715077333]
+raw_bytes=[23303768912,23303785768,23299619888,23303769024,23303774448]
+checksum8=2.0 independent8=2.0 elementwise_exact=True checksum_exact=True
+gflops n=256 arm=matMulD-fwd min=0.0052 median=0.0047
+
+arm=unboxed-loop n=256 flops=33554432 runs=5 warmups=1
+min_ns=208009417 median_ns=214804334
+raw_ns=[212046458,208009417,267785208,222491083,214804334]
+raw_bytes=[0,4193576,0,4193504,0]
+checksum8=2.0 independent8=2.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=256 arm=unboxed-loop min=0.1613 median=0.1562
+
+arm=accelerate-dgemm n=25

@@ -1,0 +1,79 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=direct-loop,square,harpie-fixed,matMulD-fwd,unboxed-loop,unboxed-ikj,accelerate-dgemm,accelerate-sgemm
+
+@ n=512 elements=262144 flops=268435456 oracle=accelerate-dgemm oracle_checksum8=-20.0
+
+arm=direct-loop n=512 flops=268435456 runs=1 warmups=1
+min_ns=9140997625 median_ns=9140997625
+raw_ns=[9140997625]
+raw_bytes=[49501987328]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True checksum_exact=True
+gflops n=512 arm=direct-loop min=0.0294 median=0.0294
+
+arm=square n=512 flops=268435456 runs=1 warmups=1
+min_ns=41608240500 median_ns=41608240500
+raw_ns=[41608240500]
+raw_bytes=[186087829608]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True checksum_exact=True
+gflops n=512 arm=square min=0.0065 median=0.0065
+
+arm=harpie-fixed n=512 flops=268435456 runs=1 warmups=1
+min_ns=46815028042 median_ns=46815028042
+raw_ns=[46815028042]
+raw_bytes=[186087824816]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True checksum_exact=True
+gflops n=512 arm=harpie-fixed min=0.0057 median=0.0057
+
+arm=matMulD-fwd n=512 flops=268435456 runs=1 warmups=1
+min_ns=58016299791 median_ns=58016299791
+raw_ns=[58016299791]
+raw_bytes=[186092033408]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True checksum_exact=True
+gflops n=512 arm=matMulD-fwd min=0.0046 median=0.0046
+
+arm=unboxed-loop n=512 flops=268435456 runs=1 warmups=1
+min_ns=677893083 median_ns=677893083
+raw_ns=[677893083]
+raw_bytes=[4194296]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=unboxed-loop min=0.3960 median=0.3960
+
+arm=unboxed-ikj n=512 flops=268435456 runs=1 warmups=1
+min_ns=789770750 median_ns=789770750
+raw_ns=[789770750]
+raw_bytes=[12533760]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=unboxed-ikj min=0.3399 median=0.3399
+
+arm=accelerate-dgemm n=512 flops=268435456 runs=1 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=1410041 median_ns=1410041
+raw_ns=[1410041]
+raw_bytes=[0]
+checksum8=-20.000000 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=accelerate-dgemm min=190.3742 median=190.3742
+
+arm=accelerate-sgemm n=512 flops=268435456 runs=1 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=341625 median_ns=341625
+raw_ns=[341625]
+raw_bytes=[0]
+checksum8=-20.000000 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=accelerate-sgemm min=785.7606 median=785.7606
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=512 arm=direct-loop min_gflops=0.0294 median_gflops=0.0294
+summary n=512 arm=square min_gflops=0.0065 median_gflops=0.0065
+summary n=512 arm=harpie-fixed min_gflops=0.0057 median_gflops=0.0057
+summary n=512 arm=matMulD-fwd min_gflops=0.0046 median_gflops=0.0046
+summary n=512 arm=unboxed-loop min_gflops=0.3960 median_gflops=0.3960
+summary n=512 arm=unboxed-ikj min_gflops=0.3399 median_gflops=0.3399
+summary n=512 arm=accelerate-dgemm min_gflops=190.3742 median_gflops=190.3742
+summary n=512 arm=accelerate-sgemm min_gflops=785.7606 median_gflops=785.7606
+exit=0

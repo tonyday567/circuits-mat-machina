@@ -1,0 +1,4 @@
+list  elems=50000000 result=625000012500000.0 secs=0.3206 gbytes=3.596 gbytes_per_s=11.218 bytes_per_elem=71.9
+index elems=50000000 result=1575000000.0 secs=0.0471 gbytes=0.000 gbytes_per_s=0.000 bytes_per_elem=0.0
+total gc_time_s=0.0016 mut_time_s=0.3670
+ 4:52  up 33 days, 19:43, 3 users, load averages: 1.77 2.50 3.59

@@ -1,0 +1,6 @@
+list  elems=50000000 result=625000012500000.0 secs=0.3549 gbytes=3.596 gbytes_per_s=10.132 bytes_per_elem=71.9
+index elems=50000000 result=1575000000.0 secs=0.0544 gbytes=0.000 gbytes_per_s=0.000 bytes_per_elem=0.0
+total gc_time_s=0.0016 mut_time_s=0.4087
+list  elems=50000000 result=625000012500000.0 secs=0.3224 gbytes=3.596 gbytes_per_s=11.155 bytes_per_elem=71.9
+index elems=50000000 result=1575000000.0 secs=0.0542 gbytes=0.000 gbytes_per_s=0.000 bytes_per_elem=0.0
+total gc_time_s=0.0015 mut_time_s=0.3754

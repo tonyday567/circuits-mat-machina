@@ -12,7 +12,7 @@ bug-reports: https://github.com/tonyday567/circuits-mat-machina/issues
 synopsis: Machine observation for circuits-mat
 description:
   Inward study of the circuits-mat linear-algebra layer: measurement,
-  gap diagnosis, and baseline comparisons against harpie. Designed to
+  gap diagnosis, and baseline comparisons against numhask-array. Designed to
   stay disconnected from the core library so measurement dependencies do
   not burden the published build.
 
@@ -53,16 +53,18 @@ library
     circuits >=0.3 && <0.5,
     circuits-diff >=0.1 && <0.2,
     circuits-meter >=0.1 && <0.2,
-    deepseq >=1.5 && <1.6,
-    harpie >=0.3 && <0.4,
     numhask >=0.13 && <0.15,
+    numhask-array >=0.3 && <0.4,
 
 executable circuits-mat-machina
   import: ghc-options-stanza
   import: ghc2024-stanza
   hs-source-dirs: app
   main-is: machina.hs
-  ghc-options: -O2 -rtsopts
+  ghc-options:
+    -O2
+    -rtsopts
+
   build-depends:
     base >=4.18 && <5,
     circuits >=0.3 && <0.5,
@@ -70,5 +72,24 @@ executable circuits-mat-machina
     circuits-mat >=0.1 && <0.2,
     circuits-mat-machina,
     circuits-meter >=0.1 && <0.2,
-    harpie >=0.3 && <0.4,
     numhask >=0.13 && <0.15,
+    numhask-array >=0.3 && <0.4,
+
+executable circuits-mat-matmul
+  import: ghc-options-stanza
+  import: ghc2024-stanza
+  main-is: matmul.hs
+  hs-source-dirs: app
+  ghc-options:
+    -O2
+    -rtsopts
+
+  frameworks: Accelerate
+  build-depends:
+    base >=4.18 && <5,
+    circuits-diff >=0.1 && <0.2,
+    circuits-mat >=0.1 && <0.2,
+    circuits-meter >=0.1 && <0.2,
+    circuits-stats >=0.1 && <0.2,
+    numhask >=0.13 && <0.15,
+    numhask-array >=0.3 && <0.4,

@@ -1,0 +1,262 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=unboxed-loop,unboxed-ikj,accelerate-dgemm,accelerate-sgemm
+
+@ n=8 elements=64 flops=1024 oracle=direct-loop oracle_checksum8=12.0
+
+arm=unboxed-loop n=8 flops=1024 runs=12 warmups=3
+min_ns=2500 median_ns=5833
+raw_ns=[17041,7167,5833,5584,5583,5542,5791,132292,131542,6833,2625,2500]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=unboxed-loop min=0.4096 median=0.1756
+
+arm=unboxed-ikj n=8 flops=1024 runs=12 warmups=3
+min_ns=3125 median_ns=3250
+raw_ns=[4500,3625,3208,3250,3125,3250,3250,3125,3125,3250,3125,3209]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.0 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=unboxed-ikj min=0.3277 median=0.3151
+
+arm=accelerate-dgemm n=8 flops=1024 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=1709 median_ns=1875
+raw_ns=[94750,4625,2042,2167,1833,1833,1709,1916,1875,1709,1750,1875]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-dgemm min=0.5992 median=0.5461
+
+arm=accelerate-sgemm n=8 flops=1024 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=875 median_ns=917
+raw_ns=[2875,1417,1000,875,875,875,875,875,958,875,917,917]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=12.000000 independent8=12.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=8 arm=accelerate-sgemm min=1.1703 median=1.1167
+
+@ n=16 elements=256 flops=8192 oracle=direct-loop oracle_checksum8=-1.0
+
+arm=unboxed-loop n=16 flops=8192 runs=12 warmups=3
+min_ns=34500 median_ns=36625
+raw_ns=[41959,37625,40541,35542,34500,34542,36625,34708,200833,38042,34583,34667]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.0 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=unboxed-loop min=0.2374 median=0.2237
+
+arm=unboxed-ikj n=16 flops=8192 runs=12 warmups=3
+min_ns=49459 median_ns=49542
+raw_ns=[52375,50458,50083,49542,49667,49500,49750,49541,49500,49459,49541,49542]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.0 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=unboxed-ikj min=0.1656 median=0.1654
+
+arm=accelerate-dgemm n=16 flops=8192 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=2042 median_ns=2292
+raw_ns=[6375,3041,2500,2125,2375,2125,2417,2083,2042,2083,2292,2042]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.000000 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=accelerate-dgemm min=4.0118 median=3.5742
+
+arm=accelerate-sgemm n=16 flops=8192 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=2000 median_ns=2208
+raw_ns=[3250,2625,2417,2125,2458,2167,2417,2083,2167,2000,2208,2000]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-1.000000 independent8=-1.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=16 arm=accelerate-sgemm min=4.0960 median=3.7101
+
+@ n=32 elements=1024 flops=65536 oracle=direct-loop oracle_checksum8=6.0
+
+arm=unboxed-loop n=32 flops=65536 runs=12 warmups=3
+min_ns=277542 median_ns=298250
+raw_ns=[481000,313875,295167,290083,298250,277542,277625,330042,410708,287750,281500,355625]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.0 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=unboxed-loop min=0.2361 median=0.2197
+
+arm=unboxed-ikj n=32 flops=65536 runs=12 warmups=3
+min_ns=388375 median_ns=393541
+raw_ns=[393541,389959,388458,388375,511042,396541,388750,389084,388375,443375,398916,439959]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.0 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=unboxed-ikj min=0.1687 median=0.1665
+
+arm=accelerate-dgemm n=32 flops=65536 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=3417 median_ns=3583
+raw_ns=[5875,3917,3750,3583,3542,3458,3542,3417,3500,5000,3750,3458]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.000000 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=accelerate-dgemm min=19.1794 median=18.2908
+
+arm=accelerate-sgemm n=32 flops=65536 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=2416 median_ns=2667
+raw_ns=[3834,2791,2709,2458,2583,2459,2666,2667,2708,2542,2667,2416]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=6.000000 independent8=6.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=32 arm=accelerate-sgemm min=27.1258 median=24.5729
+
+@ n=64 elements=4096 flops=524288 oracle=direct-loop oracle_checksum8=-3.0
+
+arm=unboxed-loop n=64 flops=524288 runs=12 warmups=3
+min_ns=1073250 median_ns=1482167
+raw_ns=[1076958,1073250,1112542,1647000,1591042,2163666,1214750,1482167,1256250,1445958,1768584,1577541]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.0 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=unboxed-loop min=0.4885 median=0.3537
+
+arm=unboxed-ikj n=64 flops=524288 runs=12 warmups=3
+min_ns=1506417 median_ns=2071750
+raw_ns=[2636834,2093166,1666417,2375667,1779750,1623458,1506417,1668583,2115542,2071750,1859583,2628625]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.0 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=unboxed-ikj min=0.3480 median=0.2531
+
+arm=accelerate-dgemm n=64 flops=524288 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=12125 median_ns=12666
+raw_ns=[14500,14750,12625,12542,12666,12417,12917,12166,12209,12125,12875,12708]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.000000 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=accelerate-dgemm min=43.2402 median=41.3933
+
+arm=accelerate-sgemm n=64 flops=524288 runs=12 warmups=3
+process_threads_before=2 process_threads_after=2
+min_ns=5667 median_ns=5875
+raw_ns=[7375,6791,5834,5916,5875,5667,5833,5667,6000,5708,5917,5667]
+raw_bytes=[0,0,0,0,0,0,0,0,0,0,0,0]
+checksum8=-3.000000 independent8=-3.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=64 arm=accelerate-sgemm min=92.5160 median=89.2405
+
+@ n=128 elements=16384 flops=4194304 oracle=direct-loop oracle_checksum8=-5.0
+
+arm=unboxed-loop n=128 flops=4194304 runs=5 warmups=1
+min_ns=9375250 median_ns=11369250
+raw_ns=[9375250,10649083,11369250,14235917,22759833]
+raw_bytes=[0,0,0,0,0]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=unboxed-loop min=0.4474 median=0.3689
+
+arm=unboxed-ikj n=128 flops=4194304 runs=5 warmups=1
+min_ns=11195042 median_ns=11999375
+raw_ns=[25501125,21239667,11999375,11195042,11452875]
+raw_bytes=[0,0,0,0,4177384]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=unboxed-ikj min=0.3747 median=0.3495
+
+arm=accelerate-dgemm n=128 flops=4194304 runs=5 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=20167 median_ns=20708
+raw_ns=[24375,21250,20167,20542,20708]
+raw_bytes=[0,0,0,0,0]
+checksum8=-5.000000 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=accelerate-dgemm min=207.9786 median=202.5451
+
+arm=accelerate-sgemm n=128 flops=4194304 runs=5 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=7625 median_ns=7667
+raw_ns=[9667,8167,7666,7667,7625]
+raw_bytes=[0,0,0,0,0]
+checksum8=-5.000000 independent8=-5.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=128 arm=accelerate-sgemm min=550.0727 median=547.0593
+
+@ n=256 elements=65536 flops=33554432 oracle=accelerate-dgemm oracle_checksum8=2.0
+
+arm=unboxed-loop n=256 flops=33554432 runs=3 warmups=1
+min_ns=143125500 median_ns=153485625
+raw_ns=[153485625,203884792,143125500]
+raw_bytes=[0,4194160,0]
+checksum8=2.0 independent8=2.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=256 arm=unboxed-loop min=0.2344 median=0.2186
+
+arm=unboxed-ikj n=256 flops=33554432 runs=3 warmups=1
+min_ns=153712167 median_ns=193867042
+raw_ns=[153712167,193867042,204692125]
+raw_bytes=[4177920,0,4177904]
+checksum8=2.0 independent8=2.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=256 arm=unboxed-ikj min=0.2183 median=0.1731
+
+arm=accelerate-dgemm n=256 flops=33554432 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=245083 median_ns=622125
+raw_ns=[622125,644125,245083]
+raw_bytes=[0,0,0]
+checksum8=2.000000 independent8=2.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=256 arm=accelerate-dgemm min=136.9105 median=53.9352
+
+arm=accelerate-sgemm n=256 flops=33554432 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=39875 median_ns=41458
+raw_ns=[44042,41458,39875]
+raw_bytes=[0,0,0]
+checksum8=2.000000 independent8=2.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=256 arm=accelerate-sgemm min=841.4905 median=809.3596
+
+@ n=512 elements=262144 flops=268435456 oracle=accelerate-dgemm oracle_checksum8=-20.0
+
+arm=unboxed-loop n=512 flops=268435456 runs=3 warmups=1
+min_ns=1128383667 median_ns=1173677083
+raw_ns=[1173677083,1128383667,1198415416]
+raw_bytes=[4194256,8388592,8388112]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=unboxed-loop min=0.2379 median=0.2287
+
+arm=unboxed-ikj n=512 flops=268435456 runs=3 warmups=1
+min_ns=1374149125 median_ns=1374536833
+raw_ns=[1374149125,1374536833,1658615375]
+raw_bytes=[12533760,12532752,12533744]
+checksum8=-20.0 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=unboxed-ikj min=0.1953 median=0.1953
+
+arm=accelerate-dgemm n=512 flops=268435456 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=1500000 median_ns=1501916
+raw_ns=[2313917,1500000,1501916]
+raw_bytes=[0,0,0]
+checksum8=-20.000000 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=accelerate-dgemm min=178.9570 median=178.7287
+
+arm=accelerate-sgemm n=512 flops=268435456 runs=3 warmups=1
+process_threads_before=2 process_threads_after=2
+min_ns=724209 median_ns=727666
+raw_ns=[764959,727666,724209]
+raw_bytes=[0,0,0]
+checksum8=-20.000000 independent8=-20.0 elementwise_exact=True max_abs_diff=0.000e0
+gflops n=512 arm=accelerate-sgemm min=370.6602 median=368.8993
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=8 arm=unboxed-loop min_gflops=0.4096 median_gflops=0.1756
+summary n=8 arm=unboxed-ikj min_gflops=0.3277 median_gflops=0.3151
+summary n=8 arm=accelerate-dgemm min_gflops=0.5992 median_gflops=0.5461
+summary n=8 arm=accelerate-sgemm min_gflops=1.1703 median_gflops=1.1167
+summary n=16 arm=unboxed-loop min_gflops=0.2374 median_gflops=0.2237
+summary n=16 arm=unboxed-ikj min_gflops=0.1656 median_gflops=0.1654
+summary n=16 arm=accelerate-dgemm min_gflops=4.0118 median_gflops=3.5742
+summary n=16 arm=accelerate-sgemm min_gflops=4.0960 median_gflops=3.7101
+summary n=32 arm=unboxed-loop min_gflops=0.2361 median_gflops=0.2197
+summary n=32 arm=unboxed-ikj min_gflops=0.1687 median_gflops=0.1665
+summary n=32 arm=accelerate-dgemm min_gflops=19.1794 median_gflops=18.2908
+summary n=32 arm=accelerate-sgemm min_gflops=27.1258 median_gflops=24.5729
+summary n=64 arm=unboxed-loop min_gflops=0.4885 median_gflops=0.3537
+summary n=64 arm=unboxed-ikj min_gflops=0.3480 median_gflops=0.2531
+summary n=64 arm=accelerate-dgemm min_gflops=43.2402 median_gflops=41.3933
+summary n=64 arm=accelerate-sgemm min_gflops=92.5160 median_gflops=89.2405
+summary n=128 arm=unboxed-loop min_gflops=0.4474 median_gflops=0.3689
+summary n=128 arm=unboxed-ikj min_gflops=0.3747 median_gflops=0.3495
+summary n=128 arm=accelerate-dgemm min_gflops=207.9786 median_gflops=202.5451
+summary n=128 arm=accelerate-sgemm min_gflops=550.0727 median_gflops=547.0593
+summary n=256 arm=unboxed-loop min_gflops=0.2344 median_gflops=0.2186
+summary n=256 arm=unboxed-ikj min_gflops=0.2183 median_gflops=0.1731
+summary n=256 arm=accelerate-dgemm min_gflops=136.9105 median_gflops=53.9352
+summary n=256 arm=accelerate-sgemm min_gflops=841.4905 median_gflops=809.3596
+summary n=512 arm=unboxed-loop min_gflops=0.2379 median_gflops=0.2287
+summary n=512 arm=unboxed-ikj min_gflops=0.1953 median_gflops=0.1953
+summary n=512 arm=accelerate-dgemm min_gflops=178.9570 median_gflops=178.7287
+summary n=512 arm=accelerate-sgemm min_gflops=370.6602 median_gflops=368.8993

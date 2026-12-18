@@ -1,0 +1,42 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=direct-loop
+
+@ n=128 elements=16384 flops=4194304 oracle=direct-loop oracle_checksum8=-5.0
+
+arm=direct-loop n=128 flops=4194304 runs=5 warmups=1
+min_ns=89369584 median_ns=90447375
+raw_ns=[89369584,90447375,91465041,91014375,89670250]
+raw_bytes=[775628080,779773216,779775192,775628152,779775264]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True checksum_exact=True
+gflops n=128 arm=direct-loop min=0.0469 median=0.0464
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=128 arm=direct-loop min_gflops=0.0469 median_gflops=0.0464
+   6,246,455,016 bytes allocated in the heap
+      26,540,136 bytes copied during GC
+       2,503,456 bytes maximum residency (7 sample(s))
+          40,984 bytes maximum slop
+              13 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      1499 colls,     0 par    0.010s   0.011s     0.0000s    0.0004s
+  Gen  1         7 colls,     0 par    0.004s   0.005s     0.0007s    0.0011s
+
+  INIT    time    0.002s  (  0.002s elapsed)
+  MUT     time    0.712s  (  0.711s elapsed)
+  GC      time    0.014s  (  0.016s elapsed)
+  EXIT    time    0.000s  (  0.016s elapsed)
+  Total   time    0.728s  (  0.744s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    8,767,422,004 bytes per MUT second
+
+  Productivity  97.8% of total user, 95.5% of total elapsed
+

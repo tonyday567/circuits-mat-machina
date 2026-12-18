@@ -1,0 +1,42 @@
+circuits-mat matmul ceiling
+compiler=Version {versionBranch = [9,14], versionTags = []}; rts_capabilities=1
+VECLIB_MAXIMUM_THREADS=unset; process_threads_at_start=2
+generation: A(i,j)=((i+2j) mod 7 - 3)/4; B(i,j)=((2i+j) mod 5 - 2)/2
+timed action: pure arms evaluate the kernel and force every output Double; BLAS arms are the cblas call alone, which writes its output buffer
+oracle: strict scalar triple loop (the direct-loop arm), plus an exact integer checksum sum(8Y) from column/row sums with no matrix multiplication
+timing is continuous and allocation is the raw RTS delta without forced GC; both include runner work inside each interval
+arms=harpie-fixed
+
+@ n=128 elements=16384 flops=4194304 oracle=direct-loop oracle_checksum8=-5.0
+
+arm=harpie-fixed n=128 flops=4194304 runs=5 warmups=1
+min_ns=400554250 median_ns=403626250
+raw_ns=[403626250,404465375,406050334,402351750,400554250]
+raw_bytes=[2919644744,2923803296,2923807912,2923810816,2923807912]
+checksum8=-5.0 independent8=-5.0 elementwise_exact=True checksum_exact=True
+gflops n=128 arm=harpie-fixed min=0.0105 median=0.0104
+
+# summary (n, arm, min_gflops, median_gflops)
+summary n=128 arm=harpie-fixed min_gflops=0.0105 median_gflops=0.0104
+  19,113,285,976 bytes allocated in the heap
+      50,700,080 bytes copied during GC
+       2,514,320 bytes maximum residency (7 sample(s))
+          49,800 bytes maximum slop
+              13 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      4590 colls,     0 par    0.025s   0.031s     0.0000s    0.0004s
+  Gen  1         7 colls,     0 par    0.005s   0.005s     0.0007s    0.0011s
+
+  INIT    time    0.002s  (  0.002s elapsed)
+  MUT     time    2.575s  (  2.569s elapsed)
+  GC      time    0.029s  (  0.036s elapsed)
+  EXIT    time    0.000s  (  0.027s elapsed)
+  Total   time    2.606s  (  2.634s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    7,423,860,627 bytes per MUT second
+
+  Productivity  98.8% of total user, 97.5% of total elapsed
+
